@@ -5,7 +5,7 @@ from typing import Literal
 
 from pixel_font_knife.bitmap.bitmap import Bitmap, ColorRgba
 
-type _SetOperation = Literal[
+_SetOperation = Literal[
     'union',
     'intersection',
     'difference',

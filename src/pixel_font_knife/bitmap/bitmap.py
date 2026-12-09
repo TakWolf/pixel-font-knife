@@ -4,16 +4,17 @@ from collections.abc import Sequence
 from copy import copy, deepcopy
 from math import floor, isfinite
 from os import PathLike
-from typing import Any, Self, BinaryIO, cast
+from typing import Any, Generic, TypeVar, Self, BinaryIO, cast
 
 from png import PngImage, PngHeader, PngColorType, PngFilterType
 
 from pixel_font_knife.bitmap.padding import Padding
 
-type ColorRgba = tuple[int, int, int, int]
+ColorRgba = tuple[int, int, int, int]
+PixelT = TypeVar('PixelT', int, ColorRgba)
 
 
-class Bitmap[PixelT: (int, ColorRgba)](UserList[list[PixelT]], ABC):
+class Bitmap(UserList[list[PixelT]], Generic[PixelT], ABC):
     """Abstract base class for rectangular pixel matrices and shared bitmap operations.
 
     ``PixelT`` is a monochrome integer or an RGBA tuple; subclasses define its

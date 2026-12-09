@@ -1,7 +1,7 @@
 from collections.abc import Iterable, Collection, Sequence
 from typing import Literal
 
-type MergeConflictStrategy = Literal[
+MergeConflictStrategy = Literal[
     'keep',
     'replace',
     'error',

@@ -4,7 +4,7 @@ import shutil
 from collections import UserDict
 from collections.abc import Collection, Sequence
 from copy import copy
-from os import PathLike
+from os import PathLike, walk
 from pathlib import Path
 
 from pixel_font_knife.cmap.file import CmapGlyphFile
@@ -123,7 +123,8 @@ class CmapContext(UserDict[int, CmapGlyphVariants]):
             for glyph_file in glyph_variants.values():
                 glyph_file.normalize(root_dir, flavor_order)
 
-        for file_dir, _, _ in root_dir.walk(top_down=False):
+        for file_dir_str, _, _ in walk(root_dir, topdown=False):
+            file_dir = Path(file_dir_str)
             if file_dir != root_dir and fs_util.is_empty_dir(file_dir):
                 shutil.rmtree(file_dir)
 
