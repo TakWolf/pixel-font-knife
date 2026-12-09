@@ -96,13 +96,13 @@ class CmapContext(UserDict[int, CmapGlyphVariants]):
                 glyph_variants[None] = glyph_file
         return context
 
-    def __setitem__(self, code_point: Any, glyph_variants: Any) -> None:
-        check_code_point(code_point)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        check_code_point(key)
 
-        if not isinstance(glyph_variants, CmapGlyphVariants):
-            raise TypeError(f'illegal value type: {type(glyph_variants).__name__!r}')
+        if not isinstance(item, CmapGlyphVariants):
+            raise TypeError(f'illegal value type: {type(item).__name__!r}')
 
-        super().__setitem__(code_point, glyph_variants)
+        super().__setitem__(key, item)
 
     def __copy__(self) -> CmapContext:
         result = CmapContext()

@@ -104,13 +104,13 @@ class CmapMapping(UserDict[int, CmapMappingEntry]):
                     mapping[code_point] = entry
         return mapping
 
-    def __setitem__(self, code_point: Any, entry: Any) -> None:
-        check_code_point(code_point)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        check_code_point(key)
 
-        if not isinstance(entry, CmapMappingEntry):
-            raise TypeError(f'illegal value type: {type(entry).__name__!r}')
+        if not isinstance(item, CmapMappingEntry):
+            raise TypeError(f'illegal value type: {type(item).__name__!r}')
 
-        super().__setitem__(code_point, entry)
+        super().__setitem__(key, item)
 
     def save_yaml(
             self,

@@ -82,18 +82,18 @@ class NamedContext(UserDict[str, NamedGlyphVariants]):
                 glyph_variants[None] = glyph_file
         return context
 
-    def __setitem__(self, name_key: Any, glyph_variants: Any) -> None:
-        check_glyph_name_key(name_key)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        check_glyph_name_key(key)
 
-        if not isinstance(glyph_variants, NamedGlyphVariants):
-            raise TypeError(f'illegal value type: {type(glyph_variants).__name__!r}')
+        if not isinstance(item, NamedGlyphVariants):
+            raise TypeError(f'illegal value type: {type(item).__name__!r}')
 
-        if glyph_variants.name_key != name_key:
-            raise ValueError(f'name key mismatch: {name_key!r} != {glyph_variants.name_key!r}')
+        if item.name_key != key:
+            raise ValueError(f'name key mismatch: {key!r} != {item.name_key!r}')
 
-        glyph_variants.check()
+        item.check()
 
-        super().__setitem__(name_key, glyph_variants)
+        super().__setitem__(key, item)
 
     def __copy__(self) -> NamedContext:
         result = NamedContext()

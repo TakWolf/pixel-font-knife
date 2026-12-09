@@ -23,14 +23,14 @@ class CmapGlyphVariants(UserDict[str | None, CmapGlyphFile]):
     objects and their canvas caches.
     """
 
-    def __setitem__(self, flavor: Any, glyph_file: Any) -> None:
-        if flavor is not None:
-            check_flavor(flavor)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        if key is not None:
+            check_flavor(key)
 
-        if not isinstance(glyph_file, CmapGlyphFile):
-            raise TypeError(f'illegal value type: {type(glyph_file).__name__!r}')
+        if not isinstance(item, CmapGlyphFile):
+            raise TypeError(f'illegal value type: {type(item).__name__!r}')
 
-        super().__setitem__(flavor, glyph_file)
+        super().__setitem__(key, item)
 
     def __copy__(self) -> CmapGlyphVariants:
         return CmapGlyphVariants(self)

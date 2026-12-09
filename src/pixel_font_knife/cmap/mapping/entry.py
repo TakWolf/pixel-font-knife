@@ -15,11 +15,11 @@ class CmapMappingEntry(UserDict[str | None, CmapGlyphReference]):
     or saves data and when ``CmapContext`` applies mappings.
     """
 
-    def __setitem__(self, flavor: Any, glyph_reference: Any) -> None:
-        if flavor is not None and flavor != '*':
-            check_flavor(flavor)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        if key is not None and key != '*':
+            check_flavor(key)
 
-        if not isinstance(glyph_reference, CmapGlyphReference):
-            raise TypeError(f'illegal value type: {type(glyph_reference).__name__!r}')
+        if not isinstance(item, CmapGlyphReference):
+            raise TypeError(f'illegal value type: {type(item).__name__!r}')
 
-        super().__setitem__(flavor, glyph_reference)
+        super().__setitem__(key, item)

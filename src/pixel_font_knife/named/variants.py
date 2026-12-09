@@ -33,17 +33,17 @@ class NamedGlyphVariants(UserDict[str | None, NamedGlyphFile]):
         super().__init__()
         self.name_key = name_key
 
-    def __setitem__(self, flavor: Any, glyph_file: Any) -> None:
-        if flavor is not None:
-            check_flavor(flavor)
+    def __setitem__(self, key: Any, item: Any) -> None:
+        if key is not None:
+            check_flavor(key)
 
-        if not isinstance(glyph_file, NamedGlyphFile):
-            raise TypeError(f'illegal value type: {type(glyph_file).__name__!r}')
+        if not isinstance(item, NamedGlyphFile):
+            raise TypeError(f'illegal value type: {type(item).__name__!r}')
 
-        if glyph_file.name_key != self.name_key:
-            raise ValueError(f'name key mismatch: {self.name_key!r} != {glyph_file.name_key!r}')
+        if item.name_key != self.name_key:
+            raise ValueError(f'name key mismatch: {self.name_key!r} != {item.name_key!r}')
 
-        super().__setitem__(flavor, glyph_file)
+        super().__setitem__(key, item)
 
     def __copy__(self) -> NamedGlyphVariants:
         self.check()
