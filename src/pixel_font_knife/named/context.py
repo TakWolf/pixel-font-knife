@@ -5,7 +5,6 @@ from collections.abc import Collection, Sequence
 from copy import copy
 from os import PathLike
 from pathlib import Path
-from typing import Any
 
 from pixel_font_knife.glyph.common import MergeConflictStrategy, check_merge_conflict_strategy, check_glyph_name_key, normalize_allowed_flavors, normalize_flavor_order
 from pixel_font_knife.named.file import NamedGlyphFile
@@ -82,7 +81,7 @@ class NamedContext(UserDict[str, NamedGlyphVariants]):
                 glyph_variants[None] = glyph_file
         return context
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
         check_glyph_name_key(key)
 
         if not isinstance(item, NamedGlyphVariants):

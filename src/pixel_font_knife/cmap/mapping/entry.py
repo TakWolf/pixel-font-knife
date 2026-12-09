@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 from collections import UserDict
-from typing import Any
 
 from pixel_font_knife.cmap.mapping.reference import CmapGlyphReference
 from pixel_font_knife.glyph.common import check_flavor
@@ -15,7 +14,7 @@ class CmapMappingEntry(UserDict[str | None, CmapGlyphReference]):
     or saves data and when ``CmapContext`` applies mappings.
     """
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
         if key is not None and key != '*':
             check_flavor(key)
 

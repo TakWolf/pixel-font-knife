@@ -6,7 +6,6 @@ from collections.abc import Collection, Sequence
 from io import StringIO
 from os import PathLike
 from pathlib import Path
-from typing import Any
 
 import unicodedata2
 import yaml
@@ -104,7 +103,7 @@ class CmapMapping(UserDict[int, CmapMappingEntry]):
                     mapping[code_point] = entry
         return mapping
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
         check_code_point(key)
 
         if not isinstance(item, CmapMappingEntry):

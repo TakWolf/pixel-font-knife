@@ -1,5 +1,5 @@
 from collections.abc import Iterable, Collection, Sequence
-from typing import Any, Literal
+from typing import Literal
 
 type MergeConflictStrategy = Literal[
     'keep',
@@ -13,7 +13,7 @@ def check_merge_conflict_strategy(conflict: MergeConflictStrategy) -> None:
         raise ValueError(f'illegal merge conflict strategy: {conflict!r}')
 
 
-def check_code_point(code_point: Any) -> None:
+def check_code_point(code_point: object) -> None:
     if not isinstance(code_point, int):
         raise TypeError(f'illegal code point type: {type(code_point).__name__!r}')
 
@@ -21,7 +21,7 @@ def check_code_point(code_point: Any) -> None:
         raise ValueError(f'illegal code point: {code_point}')
 
 
-def check_glyph_name_key(name_key: Any) -> None:
+def check_glyph_name_key(name_key: object) -> None:
     if not isinstance(name_key, str):
         raise TypeError(f'illegal name key type: {type(name_key).__name__!r}')
 
@@ -32,7 +32,7 @@ def check_glyph_name_key(name_key: Any) -> None:
         raise ValueError(f'illegal name key: {name_key!r}')
 
 
-def check_flavor(flavor: Any) -> None:
+def check_flavor(flavor: object) -> None:
     if flavor is None:
         raise TypeError('flavor cannot be None')
 
@@ -46,7 +46,7 @@ def check_flavor(flavor: Any) -> None:
         raise ValueError(f'illegal flavor: {flavor!r}')
 
 
-def check_flavors(flavors: Iterable[Any]) -> None:
+def check_flavors(flavors: Iterable[object]) -> None:
     validated_flavors = set()
     for flavor in flavors:
         check_flavor(flavor)

@@ -6,7 +6,6 @@ from collections.abc import Collection, Sequence
 from copy import copy
 from os import PathLike
 from pathlib import Path
-from typing import Any
 
 from pixel_font_knife.cmap.file import CmapGlyphFile
 from pixel_font_knife.cmap.mapping.mapping import CmapMapping
@@ -96,7 +95,7 @@ class CmapContext(UserDict[int, CmapGlyphVariants]):
                 glyph_variants[None] = glyph_file
         return context
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
         check_code_point(key)
 
         if not isinstance(item, CmapGlyphVariants):

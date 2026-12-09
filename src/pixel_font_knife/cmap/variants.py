@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from collections import UserDict
 from copy import copy
-from typing import Any
 
 from pixel_font_knife.cmap.file import CmapGlyphFile
 from pixel_font_knife.glyph.common import check_flavor
@@ -23,7 +22,7 @@ class CmapGlyphVariants(UserDict[str | None, CmapGlyphFile]):
     objects and their canvas caches.
     """
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
         if key is not None:
             check_flavor(key)
 

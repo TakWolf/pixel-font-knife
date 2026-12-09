@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from collections import UserDict
 from copy import copy
-from typing import Any
 
 from pixel_font_knife.glyph.common import check_glyph_name_key, check_flavor
 from pixel_font_knife.named.file import NamedGlyphFile
@@ -33,7 +32,7 @@ class NamedGlyphVariants(UserDict[str | None, NamedGlyphFile]):
         super().__init__()
         self.name_key = name_key
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
         if key is not None:
             check_flavor(key)
 
