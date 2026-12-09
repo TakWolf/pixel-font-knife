@@ -1,6 +1,6 @@
 # Pixel Font Knife
 
-[![Python](https://img.shields.io/badge/python-3.12-brightgreen?style=flat-square)](https://www.python.org)
+[![Python](https://img.shields.io/badge/python-3.11-brightgreen?style=flat-square)](https://www.python.org)
 [![PyPI](https://img.shields.io/pypi/v/pixel-font-knife?style=flat-square)](https://pypi.org/project/pixel-font-knife/)
 
 A toolkit for pixel font build pipelines, providing monochrome and RGBA bitmap
