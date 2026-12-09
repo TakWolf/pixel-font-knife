@@ -378,7 +378,7 @@ def test_copy() -> None:
     assert bitmap_1 is not bitmap_2
     assert bitmap_1 is not bitmap_3
 
-    for bitmap_row_1, bitmap_row_2, bitmap_row_3 in zip(bitmap_1, bitmap_2, bitmap_3):
+    for bitmap_row_1, bitmap_row_2, bitmap_row_3 in zip(bitmap_1, bitmap_2, bitmap_3, strict=True):
         assert bitmap_row_1 is not bitmap_row_2
         assert bitmap_row_1 is not bitmap_row_3
 
